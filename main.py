@@ -1,23 +1,16 @@
-"""One line, one whole story: a lighthouse keeper, thirty years of waiting, and a light that answers back.
-"""
+"""One-line entry for make.fun — a whole tiny story in a single line."""
 
 import os
 
-LINE = (
-    "Mara kept the lighthouse lit for thirty years, though no ship had "
-    "come since the war; tonight a small light answered from the sea, and "
-    "for the first time, she was the one being guided home."
-)
+ENTRY = "Old Mrs. Chen kept the bakery's last loaf for the boy who never came, until one rainy Tuesday he did — grey-haired, holding her grandson's hand — and she finally learned his name was the same as the son she'd lost."
 
-
-def whole_story() -> None:
-    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if target_dir:
-        os.makedirs(target_dir, exist_ok=True)
-        with open(os.path.join(target_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
-    print(LINE)  # entry verified: one line, 189 characters, a whole tiny story
-
+def main():
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
+        with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+            f.write(ENTRY + "\n")
+    print(ENTRY)
 
 if __name__ == "__main__":
-    whole_story()
+    main()
